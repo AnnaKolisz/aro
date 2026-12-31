@@ -63,25 +63,81 @@
 
   // Lightbox w galerii i certyfikatach
   const box = $("#lightbox");
-  if (box) {
-    const items = $$("[data-full]");
+  const items = box ? $$("[data-full]") : [];
+  if (box && items.length) {
     const img = $("img", box);
+    const counter = $(".lightbox__counter", box);
     let current = 0;
+    let lastTrigger = null;
+
+    const preload = (i) => {
+      const item = items[(i + items.length) % items.length];
+      if (item) new Image().src = item.dataset.full;
+    };
+
     const open = (i) => {
       current = (i + items.length) % items.length;
-      img.src = items[current].dataset.full;
-      img.alt = items[current].dataset.alt || "";
+      const nextSrc = items[current].dataset.full;
+      const nextAlt = items[current].dataset.alt || "";
+      if (img.getAttribute("src") !== nextSrc) {
+        img.dataset.loading = "";
+        img.src = nextSrc;
+      }
+      img.alt = nextAlt;
+      if (img.complete) delete img.dataset.loading;
+      if (counter) counter.textContent = `${current + 1} / ${items.length}`;
       if (!box.open) box.showModal();
+      preload(current + 1);
+      preload(current - 1);
     };
-    items.forEach((el, i) => el.addEventListener("click", () => open(i)));
+
+    img.addEventListener("load", () => delete img.dataset.loading);
+    img.addEventListener("error", () => delete img.dataset.loading);
+
+    items.forEach((el, i) =>
+      el.addEventListener("click", () => {
+        lastTrigger = el;
+        open(i);
+      })
+    );
     $(".lightbox__btn--prev", box).addEventListener("click", () => open(current - 1));
     $(".lightbox__btn--next", box).addEventListener("click", () => open(current + 1));
     $(".lightbox__btn--close", box).addEventListener("click", () => box.close());
-    box.addEventListener("click", (e) => e.target === box && box.close());
+    box.addEventListener("click", (e) => !e.target.closest("img, button") && box.close());
+    box.addEventListener("close", () => lastTrigger?.focus({ preventScroll: true }));
     box.addEventListener("keydown", (e) => {
       if (e.key === "ArrowLeft") open(current - 1);
       if (e.key === "ArrowRight") open(current + 1);
     });
+
+    let touchStart = null;
+    box.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length !== 1 || (window.visualViewport?.scale || 1) > 1.05) {
+          touchStart = null;
+          return;
+        }
+        touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      },
+      { passive: true }
+    );
+    box.addEventListener("touchcancel", () => (touchStart = null), { passive: true });
+    box.addEventListener(
+      "touchend",
+      (e) => {
+        if (!touchStart || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStart.x;
+        const dy = e.changedTouches[0].clientY - touchStart.y;
+        touchStart = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          open(dx < 0 ? current + 1 : current - 1);
+        } else if (dy > 70 && Math.abs(dy) > Math.abs(dx) * 1.5) {
+          box.close();
+        }
+      },
+      { passive: true }
+    );
   }
 
   // Przycisk "do góry"
