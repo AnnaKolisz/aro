@@ -23,16 +23,9 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<div class="topbar">
-  <div class="container">
-    <a href="tel:+48505976975">&#9990; 505 976 975</a>
-    <span>ul. Aroniowa 27, Warszawa</span>
-  </div>
-</div>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="/"><img src="/assets/img/logo.png" alt="ARODENT – gabinet stomatologiczny Białołęka" width="190" height="55"></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span></span><span class="sr-only">Menu</span></button>
     <nav class="nav" id="nav" aria-label="Główne">
       <ul>
         <li><a href="/oferta/">Oferta</a></li>
@@ -43,6 +36,13 @@
         <li><a href="/#kontakt">Kontakt i godziny przyjęć</a></li>
       </ul>
     </nav>
+    <a class="header-call" href="tel:+48505976975" aria-label="Zadzwoń: 505 976 975">
+      <svg class="header-call__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 16.42v2.75a1.83 1.83 0 0 1-2 1.83 18.14 18.14 0 0 1-7.91-2.81 17.88 17.88 0 0 1-5.5-5.5A18.14 18.14 0 0 1 2.78 4.78 1.83 1.83 0 0 1 4.6 2.78h2.75a1.83 1.83 0 0 1 1.83 1.58c.11.88.33 1.74.64 2.57a1.83 1.83 0 0 1-.41 1.93l-1.16 1.17a14.67 14.67 0 0 0 5.5 5.5l1.17-1.16a1.83 1.83 0 0 1 1.93-.41c.83.31 1.69.53 2.57.64A1.83 1.83 0 0 1 21 16.42Z"/>
+      </svg>
+      <span class="header-call__num">505 976 975</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span></span><span class="sr-only">Menu</span></button>
   </div>
 </header>
 <main id="main">
@@ -174,7 +174,13 @@
 <section class="cta">
   <div class="container">
     <p>Zadzwoń i umów się na wizytę</p>
-    <a class="btn" href="tel:+48505976975">Tel. 505 976 975</a>
+    <a class="btn btn--accent" href="tel:+48505976975">
+      <svg class="btn__icon btn__icon--ring" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 16.42v2.75a1.83 1.83 0 0 1-2 1.83 18.14 18.14 0 0 1-7.91-2.81 17.88 17.88 0 0 1-5.5-5.5A18.14 18.14 0 0 1 2.78 4.78 1.83 1.83 0 0 1 4.6 2.78h2.75a1.83 1.83 0 0 1 1.83 1.58c.11.88.33 1.74.64 2.57a1.83 1.83 0 0 1-.41 1.93l-1.16 1.17a14.67 14.67 0 0 0 5.5 5.5l1.17-1.16a1.83 1.83 0 0 1 1.93-.41c.83.31 1.69.53 2.57.64A1.83 1.83 0 0 1 21 16.42Z"/>
+      </svg>
+      <span class="sr-only">Telefon:</span>
+      505 976 975
+    </a>
   </div>
 </section>
 </main>

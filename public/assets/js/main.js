@@ -12,6 +12,7 @@
     };
     toggle.addEventListener("click", () => setOpen(nav.dataset.open !== "true"));
     nav.addEventListener("click", (e) => e.target.closest("a") && setOpen(false));
+    document.addEventListener("click", (e) => nav.dataset.open === "true" && !e.target.closest(".site-header") && setOpen(false));
     document.addEventListener("keydown", (e) => e.key === "Escape" && setOpen(false));
   }
 
